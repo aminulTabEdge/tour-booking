@@ -1,12 +1,15 @@
 import React from "react";
 import { useForm } from "react-hook-form";
 import { Link } from "react-router";
+import useAxios from "../../../hooks/useAxios";
 
 const RegisterForm = () => {
   const { register, handleSubmit } = useForm();
 
   const onSubmit = async (data) => {
     console.log(data);
+    const res = await useAxios.post("/user/register", data);
+    console.log(res);
   };
   return (
     <form
